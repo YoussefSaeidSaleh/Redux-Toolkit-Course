@@ -8,10 +8,16 @@ const initialState = {
   error: "",
 };
 
+// const fetchUsers = createAsyncThunk("user/fetchUsers", () => {
+//   return axios
+//     .get("https://jsonplaceholder.typicode.com/users")
+//     .then((res) => res.data.map((user) => user.id));
+// });
+
 const fetchUsers = createAsyncThunk("user/fetchUsers", async (_, thunkAPI) => {
   try {
     // const res = await axios.get("https://jsonplaceholder.typicode.com/users");
-    const res = await axios.get("https://dummyjson.comf/users");
+    const res = await axios.get("https://dummyjson.com/users");
 
     // return res.data.map((user) => user.id);
     return res.data.users.map((user) => user.id);
